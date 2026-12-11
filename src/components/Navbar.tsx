@@ -1,15 +1,48 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "../data/portfolio";
 import { Monogram } from "./Monogram";
 
 interface NavbarProps {
   activeSection: string;
+  onNavigate?: (id: string) => void;
 }
 
-export function Navbar({ activeSection }: NavbarProps) {
+export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+
+  const navListRef = useRef<HTMLUListElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+  const updateIndicator = useCallback(() => {
+    const activeEl = linkRefs.current[activeSection];
+    const listEl = navListRef.current;
+    if (!activeEl || !listEl) return;
+
+    const listRect = listEl.getBoundingClientRect();
+    const linkRect = activeEl.getBoundingClientRect();
+
+    setIndicator({
+      left: linkRect.left - listRect.left,
+      width: linkRect.width,
+      ready: true,
+    });
+  }, [activeSection]);
+
+  useLayoutEffect(() => {
+    updateIndicator();
+  }, [updateIndicator]);
+
+  useEffect(() => {
+    window.addEventListener("resize", updateIndicator, { passive: true });
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [updateIndicator]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -30,6 +63,7 @@ export function Navbar({ activeSection }: NavbarProps) {
 
   const handleLinkClick = (id: string) => {
     setMobileOpen(false);
+    onNavigate?.(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -63,33 +97,42 @@ export function Navbar({ activeSection }: NavbarProps) {
           </a>
 
           {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-1">
+          <ul ref={navListRef} className="relative hidden md:flex items-center gap-1">
+            {/* Sliding Active Pill Indicator */}
+            <span
+              aria-hidden="true"
+              style={{
+                transform: `translate3d(${indicator.left}px, 0, 0)`,
+                width: `${indicator.width}px`,
+                opacity: indicator.ready ? 1 : 0,
+              }}
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-lg bg-white/[0.08] border border-[#A78BFA]/30 shadow-[0_0_20px_rgba(167,139,250,0.18)] transition-[transform,width,opacity] duration-[450ms] ease-[var(--ease-out)]"
+            />
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <li key={link.id}>
                   <a
+                    ref={(el) => {
+                      linkRefs.current[link.id] = el;
+                    }}
                     href={`#${link.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick(link.id);
                     }}
-                    className={`relative px-3.5 py-1.5 text-[13px] font-medium rounded-lg tactile-btn inline-flex items-center ${
+                    className={`relative z-10 px-3.5 py-1.5 text-[13px] font-medium rounded-lg inline-flex items-center transition-[color,transform,text-shadow] duration-300 ease-[var(--ease-out)] hover:scale-[1.03] active:scale-[0.97] ${
                       isActive
-                        ? "text-[#F5F5F5]"
+                        ? "text-white drop-shadow-[0_0_10px_rgba(167,139,250,0.45)]"
                         : "text-[#92929A] hover:text-[#F5F5F5]"
                     }`}
                   >
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-lg bg-white/[0.07] border border-white/[0.08]"
-                      />
-                    )}
                     <span className="relative z-10 flex items-center gap-1.5">
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA]" />
-                      )}
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full bg-[#A78BFA] transition-[opacity,transform] duration-300 ease-[var(--ease-out)] ${
+                          isActive ? "opacity-100 scale-100" : "opacity-0 scale-0 w-0"
+                        }`}
+                      />
                       {link.label}
                     </span>
                   </a>

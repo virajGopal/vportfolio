@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
 import { NAV_LINKS } from "./data/portfolio";
+
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -11,17 +13,27 @@ import { Certifications } from "./components/Certifications";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 
+import ConstellationGrid from "@/components/ui/constellation-grid";
+
 export function App() {
   const [activeSection, setActiveSection] = useState<string>("home");
+  const manualLockUntilRef = useRef<number>(0);
+
+  const handleNavigate = useCallback((id: string) => {
+    setActiveSection(id);
+    manualLockUntilRef.current = performance.now() + 800;
+  }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((l) => l.id);
+    const sectionIds = NAV_LINKS.map((link) => link.id);
+
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (performance.now() < manualLockUntilRef.current) return;
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setActiveSection(entry.target.id);
@@ -35,23 +47,37 @@ export function App() {
     );
 
     elements.forEach((el) => observer.observe(el));
+
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F5F5F5]">
-      <Navbar activeSection={activeSection} />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Education />
-        <Interests />
-        <Certifications />
-        <Contact />
-      </main>
-      <Footer />
+    <div className="relative min-h-screen bg-[#09090B] text-[#F5F5F5]">
+
+      {/* Animated Background */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <ConstellationGrid />
+      </div>
+
+      {/* Website Content */}
+      <div className="relative z-10">
+
+        <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Education />
+          <Interests />
+          <Certifications />
+          <Contact />
+        </main>
+
+        <Footer />
+
+      </div>
     </div>
   );
 }

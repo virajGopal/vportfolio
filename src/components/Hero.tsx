@@ -17,20 +17,20 @@ export function Hero() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
         tl.from(".hero-stagger", {
-          y: 24,
+          y: 18,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.09,
+          duration: 0.6,
+          stagger: 0.08,
           clearProps: "transform",
         }).from(
           ".hero-visual",
           {
-            scale: 0.94,
+            scale: 0.96,
             opacity: 0,
-            duration: 0.95,
+            duration: 0.7,
             clearProps: "transform",
           },
-          "-=0.6"
+          "-=0.45"
         );
       });
     },

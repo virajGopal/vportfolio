@@ -30,11 +30,23 @@ export function Skills() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".skill-card", {
-          y: 26,
+        gsap.from(".skills-header", {
+          y: 18,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
+          duration: 0.55,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+        gsap.from(".skill-card", {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.06,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
@@ -55,7 +67,7 @@ export function Skills() {
       className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="skills-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
             <p className="font-mono text-xs tracking-[0.18em] text-[#A78BFA] mb-3">
               02 · TECHNICAL STACK

@@ -14,16 +14,28 @@ export function Certifications() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".cert-card", {
-          y: 20,
+        gsap.from(".cert-header", {
+          y: 16,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.12,
+          duration: 0.55,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 82%",
+            once: true,
+          },
+        });
+        gsap.from(".cert-card", {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
             once: true,
           },
         });
@@ -39,7 +51,7 @@ export function Certifications() {
       className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div className="cert-header flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <p className="font-mono text-xs tracking-[0.18em] text-[#A78BFA] mb-3">
               06 · CREDENTIALS

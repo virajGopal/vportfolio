@@ -19,6 +19,18 @@ export function Projects() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".projects-header", {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
         const items = gsap.utils.toArray<HTMLElement>(".project-showcase");
         items.forEach((item) => {
           const preview = item.querySelector(".project-preview-wrap");
@@ -26,14 +38,14 @@ export function Projects() {
 
           if (preview) {
             gsap.from(preview, {
-              y: 36,
+              y: 24,
               opacity: 0,
-              duration: 0.85,
+              duration: 0.65,
               ease: "power3.out",
               clearProps: "transform",
               scrollTrigger: {
                 trigger: item,
-                start: "top 80%",
+                start: "top 82%",
                 once: true,
               },
             });
@@ -41,15 +53,15 @@ export function Projects() {
 
           if (details) {
             gsap.from(details, {
-              y: 26,
+              y: 20,
               opacity: 0,
-              duration: 0.8,
-              delay: 0.1,
+              duration: 0.6,
+              delay: 0.08,
               ease: "power3.out",
               clearProps: "transform",
               scrollTrigger: {
                 trigger: item,
-                start: "top 80%",
+                start: "top 82%",
                 once: true,
               },
             });
@@ -75,7 +87,7 @@ export function Projects() {
       className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 sm:mb-20">
+        <div className="projects-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 sm:mb-20">
           <div>
             <p className="font-mono text-xs tracking-[0.18em] text-[#A78BFA] mb-3">
               03 · FEATURED WORK
