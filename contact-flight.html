@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Flight Pill — Viraj Gopal</title>
+    <style>
+      :root {
+        --bg: #09090b;
+        --surface: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.14);
+        --text: #f5f5f5;
+        --muted: #92929a;
+        --accent: #a78bfa;
+        --accent-tint: rgba(167, 139, 250, 0.16);
+        --accent-border: rgba(167, 139, 250, 0.45);
+        --ease-flight: cubic-bezier(0.4, 0, 0.2, 1);
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      /* Container sized so 74% matches the compact "Let's Connect" button width */
+      .flight-slot {
+        width: 240px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .flight-pill {
+        position: relative;
+        width: 74%;
+        height: 44px;
+        padding: 4px 4px 4px 14px;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        overflow: visible;
+        transition:
+          width 380ms var(--ease-out),
+          padding 380ms var(--ease-out),
+          background-color 380ms var(--ease-out),
+          border-color 380ms var(--ease-out);
+      }
+
+      .flight-pill:focus-within {
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      .flight-pill.sent {
+        width: 48%;
+        padding: 4px 4px 4px 10px;
+        background: var(--accent-tint);
+        border-color: var(--accent-border);
+      }
+
+      /* Input & flying plane glyph */
+      .flight-input-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .flight-input {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--text);
+        font: 500 13.5px/1 inherit;
+        letter-spacing: -0.01em;
+        transition:
+          opacity 260ms var(--ease-flight),
+          transform 280ms var(--ease-flight);
+      }
+
+      .flight-input::placeholder {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .flight-pill.launching .flight-input,
+      .flight-pill.sent .flight-input {
+        opacity: 0;
+        transform: translateX(14px);
+        pointer-events: none;
+      }
+
+      .flight-plane-glyph {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 15px;
+        height: 15px;
+        color: var(--accent);
+        opacity: 0;
+        transform: translate(0, -50%) scale(0.7);
+        pointer-events: none;
+      }
+
+      .flight-pill.launching .flight-plane-glyph {
+        animation: plane-launch 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      @keyframes plane-launch {
+        0% {
+          opacity: 0;
+          transform: translate(0, -50%) scale(0.7);
+        }
+        18% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(240%, -190%) scale(1.15) rotate(12deg);
+        }
+      }
+
+      /* Round send button tucked inside right padding */
+      .flight-btn {
+        position: relative;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        border: 0;
+        padding: 0;
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background-color 320ms var(--ease-out),
+          color 320ms var(--ease-out),
+          transform 320ms var(--ease-out);
+      }
+
+      .flight-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .flight-btn:active {
+        transform: scale(0.95);
+      }
+
+      .flight-pill.sent .flight-btn {
+        background: var(--accent);
+        color: #09090b;
+        transform: scale(1.06);
+      }
+
+      .flight-btn svg {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        transition:
+          opacity 260ms var(--ease-out),
+          transform 320ms var(--ease-out);
+      }
+
+      .flight-btn .icon-plane {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+
+      .flight-btn .icon-tick {
+        opacity: 0;
+        transform: scale(0.5) rotate(-40deg);
+      }
+
+      .flight-pill.sent .flight-btn .icon-plane {
+        opacity: 0;
+        transform: scale(0.5) rotate(40deg);
+      }
+
+      .flight-pill.sent .flight-btn .icon-tick {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flight-pill,
+        .flight-input,
+        .flight-btn,
+        .flight-btn svg {
+          transition-duration: 0.01ms !important;
+        }
+        .flight-pill.launching .flight-plane-glyph {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flight-slot">
+      <form class="flight-pill" id="contactFlight" autocomplete="off">
+        <div class="flight-input-wrap">
+          <input
+            class="flight-input"
+            type="text"
+            name="message"
+            placeholder="Let's Connect"
+            aria-label="Send a quick message"
+          />
+          <svg
+            class="flight-plane-glyph"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 2 11 13" />
+            <path d="M22 2 15 22 11 13 2 9z" />
+          </svg>
+        </div>
+
+        <button class="flight-btn" type="submit" aria-label="Send message">
+          <svg
+            class="icon-plane"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 2 11 13" />
+            <path d="M22 2 15 22 11 13 2 9z" />
+          </svg>
+          <svg
+            class="icon-tick"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("contactFlight");
+      const input = form.querySelector(".flight-input");
+      let busy = false;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (busy) return;
+        if (!input.value.trim()) {
+          input.focus();
+          return;
+        }
+
+        busy = true;
+        form.classList.add("launching");
+
+        setTimeout(() => {
+          form.classList.add("sent");
+        }, 620);
+
+        setTimeout(() => {
+          form.classList.remove("sent");
+          form.classList.remove("launching");
+          input.value = "";
+          busy = false;
+        }, 620 + 1900);
+      });
+    </script>
+  </body>
+</html>

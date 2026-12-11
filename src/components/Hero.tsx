@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { PERSONAL_INFO } from "../data/portfolio";
+import { ConnectFlightPill } from "./ConnectFlightPill";
 import { HeroScene } from "./HeroScene";
 
 gsap.registerPlugin(useGSAP);
@@ -112,13 +113,7 @@ export function Hero() {
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => scrollTo("contact")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/[0.14] bg-white/[0.03] text-[#F5F5F5] text-sm font-medium hover:bg-white/[0.08] hover:border-white/[0.24] cursor-pointer tactile-btn"
-              >
-                <span>Let&apos;s Connect</span>
-              </button>
+              <ConnectFlightPill />
             </div>
           </div>
 
