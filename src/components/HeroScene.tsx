@@ -1,0 +1,234 @@
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+
+export function HeroScene() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const width = container.clientWidth || 500;
+    const height = container.clientHeight || 500;
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width, height);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+    camera.position.set(0, 0, 6.2);
+
+    // Lighting — cool silver key + violet rim + subtle warm fill
+    const ambient = new THREE.AmbientLight(0xffffff, 0.35);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight(0xf5f5f5, 2.2);
+    keyLight.position.set(4, 5, 4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0xa78bfa, 4.5, 16);
+    rimLight.position.set(-3.5, -2, 3);
+    scene.add(rimLight);
+
+    const topAccentLight = new THREE.PointLight(0x8b5cf6, 3.0, 14);
+    topAccentLight.position.set(2.5, 3.5, -2);
+    scene.add(topAccentLight);
+
+    // Main sculptural group
+    const sculpture = new THREE.Group();
+    scene.add(sculpture);
+
+    // 1. Inner metallic faceted core
+    const coreGeo = new THREE.IcosahedronGeometry(1.12, 1);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x16161d,
+      metalness: 0.88,
+      roughness: 0.22,
+      flatShading: true,
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    sculpture.add(coreMesh);
+
+    // 2. Outer geodesic wireframe shell
+    const shellGeo = new THREE.IcosahedronGeometry(1.42, 1);
+    const shellEdges = new THREE.EdgesGeometry(shellGeo);
+    const shellMat = new THREE.LineBasicMaterial({
+      color: 0xa78bfa,
+      transparent: true,
+      opacity: 0.42,
+    });
+    const shellWire = new THREE.LineSegments(shellEdges, shellMat);
+    sculpture.add(shellWire);
+
+    // 3. Precision orbital rings
+    const ringGeo1 = new THREE.TorusGeometry(1.95, 0.008, 12, 120);
+    const ringMat1 = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.22,
+    });
+    const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+    ring1.rotation.x = Math.PI * 0.38;
+    ring1.rotation.y = Math.PI * 0.14;
+    sculpture.add(ring1);
+
+    const ringGeo2 = new THREE.TorusGeometry(2.32, 0.006, 12, 120);
+    const ringMat2 = new THREE.MeshBasicMaterial({
+      color: 0xa78bfa,
+      transparent: true,
+      opacity: 0.28,
+    });
+    const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+    ring2.rotation.x = -Math.PI * 0.28;
+    ring2.rotation.y = -Math.PI * 0.22;
+    sculpture.add(ring2);
+
+    // 4. Orbital node markers on ring1
+    const nodeGeo = new THREE.SphereGeometry(0.045, 16, 16);
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xa78bfa });
+    const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
+    nodeMesh.position.set(1.95, 0, 0);
+    ring1.add(nodeMesh);
+
+    // 5. Subtle spatial dust particles
+    const particleCount = 90;
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      const r = 2.4 + Math.random() * 2.2;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      particlePositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      particlePositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      particlePositions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute(
+      "position",
+      new THREE.BufferAttribute(particlePositions, 3)
+    );
+    const particleMat = new THREE.PointsMaterial({
+      color: 0xc4b5fd,
+      size: 0.024,
+      transparent: true,
+      opacity: 0.5,
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // Pointer tracking with smooth damping
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      pointer.targetX = THREE.MathUtils.clamp(nx, -1, 1);
+      pointer.targetY = THREE.MathUtils.clamp(ny, -1, 1);
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+
+    // Resize observer
+    const handleResize = () => {
+      if (!container) return;
+      const w = container.clientWidth || 1;
+      const h = container.clientHeight || 1;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
+
+    // Render loop using high-resolution performance.now()
+    let prevTime = performance.now();
+    let elapsed = 0;
+
+    let rafId = 0;
+    const renderFrame = (now: number) => {
+      const delta = document.hidden ? 0 : Math.min((now - prevTime) / 1000, 0.05);
+      prevTime = now;
+      elapsed += delta;
+
+      if (!prefersReducedMotion) {
+        pointer.x += (pointer.targetX - pointer.x) * 0.05;
+        pointer.y += (pointer.targetY - pointer.y) * 0.05;
+
+        coreMesh.rotation.y += delta * 0.22;
+        coreMesh.rotation.x += delta * 0.1;
+
+        shellWire.rotation.y -= delta * 0.14;
+        shellWire.rotation.z += delta * 0.08;
+
+        ring1.rotation.z += delta * 0.18;
+        ring2.rotation.z -= delta * 0.12;
+
+        particles.rotation.y += delta * 0.04;
+
+        sculpture.rotation.y = pointer.x * 0.35;
+        sculpture.rotation.x = -pointer.y * 0.25;
+        sculpture.position.y = Math.sin(elapsed * 0.9) * 0.08;
+      }
+
+      renderer.render(scene, camera);
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    renderFrame(performance.now());
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      window.removeEventListener("pointermove", onPointerMove);
+
+      coreGeo.dispose();
+      coreMat.dispose();
+      shellGeo.dispose();
+      shellEdges.dispose();
+      shellMat.dispose();
+      ringGeo1.dispose();
+      ringMat1.dispose();
+      ringGeo2.dispose();
+      ringMat2.dispose();
+      nodeGeo.dispose();
+      nodeMat.dispose();
+      particleGeo.dispose();
+      particleMat.dispose();
+      renderer.dispose();
+
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative w-full h-[360px] sm:h-[440px] lg:h-[540px] select-none"
+      aria-hidden="true"
+    >
+      {/* Subtle radial glow behind the 3D sculpture */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-full opacity-40 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.22), transparent 65%)",
+        }}
+      />
+    </div>
+  );
+}
