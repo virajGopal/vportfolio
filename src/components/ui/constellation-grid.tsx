@@ -72,22 +72,24 @@ export default function ConstellationGrid() {
             }
         };
 
-        // Mouse interaction
-        const handleMouseMove = (e: MouseEvent) => {
+        // Pointer interaction (desktop mouse, touch, stylus)
+        const handlePointerMove = (e: PointerEvent) => {
             mouse.x = e.clientX;
             mouse.y = e.clientY;
         };
 
-        const handleMouseLeave = () => {
+        const handlePointerLeave = () => {
             mouse.x = -1000;
             mouse.y = -1000;
         };
 
         resize();
 
-        window.addEventListener("resize", resize);
-        window.addEventListener("mousemove", handleMouseMove);
-        window.addEventListener("mouseleave", handleMouseLeave);
+        window.addEventListener("resize", resize, { passive: true });
+        window.addEventListener("pointermove", handlePointerMove, { passive: true });
+        window.addEventListener("pointerdown", handlePointerMove, { passive: true });
+        document.addEventListener("pointerleave", handlePointerLeave, { passive: true });
+        window.addEventListener("blur", handlePointerLeave, { passive: true });
 
         let lastTime = performance.now();
 
@@ -210,8 +212,10 @@ export default function ConstellationGrid() {
             cancelAnimationFrame(animationFrame);
 
             window.removeEventListener("resize", resize);
-            window.removeEventListener("mousemove", handleMouseMove);
-            window.removeEventListener("mouseleave", handleMouseLeave);
+            window.removeEventListener("pointermove", handlePointerMove);
+            window.removeEventListener("pointerdown", handlePointerMove);
+            document.removeEventListener("pointerleave", handlePointerLeave);
+            window.removeEventListener("blur", handlePointerLeave);
         };
     }, []);
 

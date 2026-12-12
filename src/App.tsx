@@ -58,7 +58,7 @@ export function App() {
       <div className="fixed inset-0 z-0 pointer-events-none bg-blue-atmosphere" />
 
       {/* Subtle Constellation Motion Layer */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-30">
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-50">
         <ConstellationGrid />
       </div>
 

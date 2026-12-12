@@ -20,8 +20,11 @@ export function HeroScene() {
       alpha: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     container.appendChild(renderer.domElement);
@@ -128,28 +131,61 @@ export function HeroScene() {
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
 
-    // Pointer tracking with smooth damping
-    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
-    const onPointerMove = (e: PointerEvent) => {
+    // Pointer tracking with smooth damping (desktop mouse, tablet, touch)
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, boost: 0, targetBoost: 0 };
+
+    const updatePointerFromClient = (clientX: number, clientY: number) => {
       const rect = container.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
       pointer.targetX = THREE.MathUtils.clamp(nx, -1, 1);
       pointer.targetY = THREE.MathUtils.clamp(ny, -1, 1);
     };
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    // Resize observer
+    const onPointerMove = (e: PointerEvent) => {
+      updatePointerFromClient(e.clientX, e.clientY);
+    };
+
+    const onPointerEnter = (e: PointerEvent) => {
+      updatePointerFromClient(e.clientX, e.clientY);
+      pointer.targetBoost = 0.08;
+    };
+
+    const onPointerLeave = () => {
+      pointer.targetX = 0;
+      pointer.targetY = 0;
+      pointer.targetBoost = 0;
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      updatePointerFromClient(e.clientX, e.clientY);
+      pointer.targetBoost = 0.16;
+    };
+
+    const onPointerUp = () => {
+      pointer.targetBoost = 0;
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    container.addEventListener("pointerenter", onPointerEnter, { passive: true });
+    container.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    container.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+
+    // Resize observer + window resize for reliable desktop/mobile sizing
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 1;
       const h = container.clientHeight || 1;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(w, h);
     };
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
+    window.addEventListener("resize", handleResize, { passive: true });
 
     // Render loop using high-resolution performance.now()
     let prevTime = performance.now();
@@ -162,8 +198,10 @@ export function HeroScene() {
       elapsed += delta;
 
       if (!prefersReducedMotion) {
-        pointer.x += (pointer.targetX - pointer.x) * 0.05;
-        pointer.y += (pointer.targetY - pointer.y) * 0.05;
+        const damp = 1 - Math.exp(-6.5 * delta);
+        pointer.x += (pointer.targetX - pointer.x) * damp;
+        pointer.y += (pointer.targetY - pointer.y) * damp;
+        pointer.boost += (pointer.targetBoost - pointer.boost) * damp;
 
         coreMesh.rotation.y += delta * 0.22;
         coreMesh.rotation.x += delta * 0.1;
@@ -175,10 +213,14 @@ export function HeroScene() {
         ring2.rotation.z -= delta * 0.12;
 
         particles.rotation.y += delta * 0.04;
+        particles.rotation.x = pointer.y * 0.12;
 
-        sculpture.rotation.y = pointer.x * 0.35;
-        sculpture.rotation.x = -pointer.y * 0.25;
-        sculpture.position.y = Math.sin(elapsed * 0.9) * 0.08;
+        sculpture.rotation.y = pointer.x * 0.48;
+        sculpture.rotation.x = -pointer.y * 0.36;
+        sculpture.position.x = pointer.x * 0.16;
+        sculpture.position.y = Math.sin(elapsed * 0.9) * 0.08 + pointer.y * 0.12;
+        const scale = 1 + pointer.boost * 0.35;
+        sculpture.scale.setScalar(scale);
       }
 
       renderer.render(scene, camera);
@@ -192,7 +234,12 @@ export function HeroScene() {
     return () => {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointermove", onPointerMove);
+      container.removeEventListener("pointerenter", onPointerEnter);
+      container.removeEventListener("pointerleave", onPointerLeave);
+      container.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
 
       coreGeo.dispose();
       coreMat.dispose();
@@ -218,7 +265,7 @@ export function HeroScene() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[360px] sm:h-[440px] lg:h-[540px] select-none"
+      className="relative w-full h-[360px] sm:h-[440px] lg:h-[540px] select-none touch-pan-y cursor-grab active:cursor-grabbing"
       aria-hidden="true"
     >
       {/* Subtle radial ice-blue glow behind the 3D sculpture */}
