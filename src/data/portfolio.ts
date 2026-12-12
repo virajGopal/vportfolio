@@ -66,7 +66,7 @@ export const PERSONAL_INFO = {
     heading: "Have an idea? Let's build something.",
     description:
       "I'm always interested in exploring new technologies, learning and building meaningful digital experiences.",
-    emailPlaceholder: "hello@virajgopal.dev",
+    emailPlaceholder: "gopalviraj07@gmail.com",
     githubUrl: "https://github.com/virajGopal",
     linkedinPlaceholder: "https://linkedin.com/in/viraj-gopal",
     portfolioUrl: "https://portfolioofviraj.netlify.app/",
@@ -215,7 +215,7 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
   {
     id: "school",
     qualification: "School Education",
-    institution: "Shree Damodar Gadre English Medium School",
+    institution: "Dalwai Highschool Mirjoli",
     location: "Maharashtra, India",
     focus:
       "Completed foundational schooling with an early curiosity for computing and problem-solving.",

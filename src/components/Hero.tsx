@@ -54,9 +54,9 @@ export function Hero() {
             {/* Status + Location Bar */}
             <div className="hero-stagger flex flex-wrap items-center gap-3 mb-7">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#B8D0DE]/22 bg-[#354B60]/30 backdrop-blur-md text-xs text-[#F0F5F7]">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B8D0DE] opacity-65" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#B8D0DE]" />
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22C55E] shadow-[0_0_8px_rgba(34,197,94,0.85)]" />
                 </span>
                 {PERSONAL_INFO.availability}
               </span>
