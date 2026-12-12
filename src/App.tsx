@@ -52,10 +52,13 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#09090B] text-[#F5F5F5]">
+    <div className="relative min-h-screen bg-[#101820] text-[#F0F5F7]">
 
-      {/* Animated Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+      {/* Layered Blue Atmospheric Background */}
+      <div className="fixed inset-0 z-0 pointer-events-none bg-blue-atmosphere" />
+
+      {/* Subtle Constellation Motion Layer */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-30">
         <ConstellationGrid />
       </div>
 

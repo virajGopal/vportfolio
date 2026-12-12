@@ -84,32 +84,32 @@ export function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-[#B8D0DE]/12"
     >
       <div className="mx-auto max-w-6xl">
         <div className="projects-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 sm:mb-20">
           <div>
-            <p className="font-mono text-xs tracking-[0.18em] text-[#A78BFA] mb-3">
+            <p className="font-mono text-xs tracking-[0.18em] text-[#7394AC] mb-3">
               03 · FEATURED WORK
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F5F5F5]">
+            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#F0F5F7]">
               Selected projects.
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#92929A] max-w-md">
+          <p className="text-sm sm:text-base text-[#F0F5F7]/70 max-w-md">
             Practical applications exploring full-stack media pipelines,
             AI-assisted classroom workflows, and web interface craft.
           </p>
         </div>
 
-        {/* Alternating Project Showcases */}
-        <div className="space-y-24 sm:space-y-32">
+        {/* Alternating Project Case-Study Showcases */}
+        <div className="space-y-12 sm:space-y-16">
           {PROJECTS.map((project, index) => {
             const isReversed = index % 2 === 1;
             return (
               <article
                 key={project.id}
-                className="project-showcase grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+                className="project-showcase glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
               >
                 {/* Visual Preview */}
                 <div
@@ -135,31 +135,40 @@ export function Projects() {
                     isReversed ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="font-mono text-xs text-[#A78BFA]">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#354B60]/50 border border-[#B8D0DE]/25 text-[#B8D0DE]">
                       PROJECT {project.number}
                     </span>
-                    <span className="text-[#5E5E68]">·</span>
-                    <span className="font-mono text-xs tracking-wider text-[#92929A]">
+                    <span className="font-mono text-xs tracking-wider text-[#7394AC]">
                       {project.category}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F5F5F5]">
+                  <h3 className="font-display text-2xl sm:text-4xl font-medium tracking-[-0.025em] text-[#F0F5F7]">
                     {project.title}
                   </h3>
                   {project.subtitle && (
-                    <p className="text-sm font-mono text-[#A78BFA] mt-1">
+                    <p className="text-sm font-mono text-[#B8D0DE] mt-1">
                       {project.subtitle}
                     </p>
                   )}
 
-                  <p className="text-base text-[#92929A] leading-relaxed mt-4 mb-5">
+                  <p className="text-sm sm:text-base text-[#F0F5F7]/70 leading-relaxed mt-4 mb-5">
                     {project.description}
                   </p>
 
+                  {/* Key Highlights */}
+                  <ul className="w-full grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 mb-5 text-xs text-[#F0F5F7]/85">
+                    {project.features.slice(0, 4).map((feat) => (
+                      <li key={feat} className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B8D0DE] shrink-0" />
+                        <span className="truncate">{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+
                   {project.statusNote && (
-                    <p className="text-xs font-mono text-[#92929A] px-3 py-2 rounded-lg border border-white/[0.08] bg-white/[0.02] mb-5">
+                    <p className="text-xs font-mono text-[#B8D0DE] px-3 py-2 rounded-lg border border-[#B8D0DE]/20 bg-[#354B60]/30 mb-5">
                       {project.statusNote}
                     </p>
                   )}
@@ -169,7 +178,7 @@ export function Projects() {
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-md text-[11px] font-mono text-[#F5F5F5] bg-white/[0.04] border border-white/[0.07]"
+                        className="px-2.5 py-1 rounded-md text-[11px] font-mono text-[#F0F5F7] bg-[#101820]/45 border border-[#B8D0DE]/16"
                       >
                         {tech}
                       </span>
@@ -181,7 +190,7 @@ export function Projects() {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5F5F5] text-[#09090B] text-xs font-medium hover:bg-white cursor-pointer tactile-btn"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F0F5F7] text-[#101820] text-xs font-medium hover:bg-white cursor-pointer tactile-btn"
                     >
                       <span>View Project</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -193,7 +202,7 @@ export function Projects() {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.12] bg-white/[0.03] text-xs font-medium text-[#F5F5F5] hover:bg-white/[0.08] tactile-btn"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#B8D0DE]/20 bg-[#354B60]/30 text-xs font-medium text-[#F0F5F7] hover:bg-[#354B60]/50 tactile-btn"
                       >
                         {link.type === "github" ? (
                           <GitHubIcon className="w-3.5 h-3.5" />
@@ -221,17 +230,17 @@ export function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#111115] p-6 sm:p-8 shadow-2xl"
+            className="glass-panel relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl p-6 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
-                <p className="font-mono text-xs text-[#A78BFA] mb-1.5">
+                <p className="font-mono text-xs text-[#B8D0DE] mb-1.5">
                   PROJECT {selectedProject.number} · {selectedProject.category}
                 </p>
                 <h3
                   id="project-modal-title"
-                  className="font-display text-2xl sm:text-3xl font-semibold text-[#F5F5F5]"
+                  className="font-display text-2xl sm:text-3xl font-medium text-[#F0F5F7]"
                 >
                   {selectedProject.title}
                   {selectedProject.subtitle
@@ -243,7 +252,7 @@ export function Projects() {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="p-2 rounded-lg border border-white/[0.08] bg-white/[0.03] text-[#92929A] hover:text-[#F5F5F5] cursor-pointer tactile-btn"
+                className="p-2 rounded-lg border border-[#B8D0DE]/20 bg-[#354B60]/30 text-[#B8D0DE] hover:text-[#F0F5F7] cursor-pointer tactile-btn"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -251,27 +260,27 @@ export function Projects() {
 
             <ProjectPreview type={selectedProject.previewType} />
 
-            <p className="text-sm sm:text-base text-[#92929A] leading-relaxed mt-6">
+            <p className="text-sm sm:text-base text-[#F0F5F7]/75 leading-relaxed mt-6">
               {selectedProject.description}
             </p>
 
             {selectedProject.statusNote && (
-              <p className="text-xs font-mono text-[#A78BFA] mt-4 p-3 rounded-lg bg-[#A78BFA]/10 border border-[#A78BFA]/20">
+              <p className="text-xs font-mono text-[#B8D0DE] mt-4 p-3 rounded-lg bg-[#354B60]/35 border border-[#B8D0DE]/20">
                 {selectedProject.statusNote}
               </p>
             )}
 
             <div className="mt-6">
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#92929A] mb-3">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-[#7394AC] mb-3">
                 Key Capabilities
               </h4>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {selectedProject.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-center gap-2 text-sm text-[#F5F5F5]"
+                    className="flex items-center gap-2 text-sm text-[#F0F5F7]"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B8D0DE] shrink-0" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -279,14 +288,14 @@ export function Projects() {
             </div>
 
             <div className="mt-6">
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#92929A] mb-3">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-[#7394AC] mb-3">
                 Technologies
               </h4>
               <div className="flex flex-wrap gap-2">
                 {selectedProject.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2.5 py-1 rounded-md text-xs font-mono text-[#F5F5F5] bg-white/[0.05] border border-white/[0.08]"
+                    className="px-2.5 py-1 rounded-md text-xs font-mono text-[#F0F5F7] bg-[#101820]/50 border border-[#B8D0DE]/16"
                   >
                     {tech}
                   </span>
@@ -295,14 +304,14 @@ export function Projects() {
             </div>
 
             {selectedProject.links.length > 0 && (
-              <div className="mt-8 pt-5 border-t border-white/[0.08] flex flex-wrap gap-3">
+              <div className="mt-8 pt-5 border-t border-[#B8D0DE]/15 flex flex-wrap gap-3">
                 {selectedProject.links.map((link) => (
                   <a
                     key={link.url}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5F5F5] text-[#09090B] text-xs font-medium hover:bg-white tactile-btn"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F0F5F7] text-[#101820] text-xs font-medium hover:bg-white tactile-btn"
                   >
                     {link.type === "github" ? (
                       <GitHubIcon className="w-3.5 h-3.5" />

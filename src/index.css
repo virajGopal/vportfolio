@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #09090B;
-  --bg-elevated: #111115;
-  --bg-subtle: #18181D;
-  --text-primary: #F5F5F5;
-  --text-secondary: #92929A;
-  --text-tertiary: #5E5E68;
-  --accent: #A78BFA;
-  --accent-strong: #8B5CF6;
-  --accent-dim: rgba(167, 139, 250, 0.14);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --bg: #101820;
+  --bg-secondary: #354B60;
+  --accent: #7394AC;
+  --accent-ice: #B8D0DE;
+  --text-primary: #F0F5F7;
+  --text-secondary: rgba(240, 245, 247, 0.72);
+  --text-muted: rgba(184, 208, 222, 0.56);
+  --border-glass: rgba(184, 208, 222, 0.18);
+  --border-subtle: rgba(184, 208, 222, 0.11);
 
-  /* Emil Kowalski custom easing curves */
+  /* Smooth UI easing curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -23,7 +21,7 @@
   html {
     background-color: var(--bg);
     color: var(--text-primary);
-    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Helvetica Neue", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     scroll-behavior: smooth;
     color-scheme: dark;
   }
@@ -37,7 +35,8 @@
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Helvetica Neue", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
   }
 
   code, pre, .font-mono {
@@ -46,7 +45,7 @@
 
   /* Accessible keyboard focus ring */
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-ice);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -59,15 +58,53 @@
     background: var(--bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(184, 208, 222, 0.18);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(184, 208, 222, 0.32);
   }
 }
 
-/* Tactile press feedback per Emil Kowalski principles */
+/* Layered dark-blue atmospheric lighting inspired by the reference */
+.bg-blue-atmosphere {
+  background-color: #101820;
+  background-image:
+    radial-gradient(62% 52% at 14% 24%, rgba(184, 208, 222, 0.22) 0%, rgba(115, 148, 172, 0.14) 36%, transparent 72%),
+    radial-gradient(58% 48% at 22% 78%, rgba(115, 148, 172, 0.18) 0%, rgba(53, 75, 96, 0.16) 44%, transparent 76%),
+    radial-gradient(50% 45% at 86% 18%, rgba(53, 75, 96, 0.34) 0%, transparent 70%),
+    linear-gradient(155deg, #16222E 0%, #101820 52%, #0C131A 100%);
+}
+
+/* Premium frosted dark-blue glass surface */
+.glass-panel {
+  background: rgba(53, 75, 96, 0.24);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  border: 1px solid rgba(184, 208, 222, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 245, 247, 0.08),
+    0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+.glass-panel-interactive {
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    background-color 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+.glass-panel-interactive:hover {
+  transform: translateY(-2px);
+  background: rgba(53, 75, 96, 0.34);
+  border-color: rgba(184, 208, 222, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 245, 247, 0.14),
+    0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+/* Tactile press feedback */
 .tactile-btn {
   transition:
     transform 150ms var(--ease-out),
@@ -78,20 +115,6 @@
 }
 .tactile-btn:active {
   transform: scale(0.97);
-}
-
-/* Subtle architectural grid background */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-/* Hairline noise grain overlay */
-.grain-overlay {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-  background-size: 24px 24px;
 }
 
 /* Reduced motion */
@@ -106,9 +129,10 @@
   }
 }
 
-/* Contact Flight Pill (replaces Let's Connect button) */
+/* Contact Flight Pill (Blue Glassmorphism) */
 .flight-slot {
   width: 240px;
+  max-width: 100%;
   height: 44px;
   display: flex;
   align-items: center;
@@ -121,8 +145,10 @@
   height: 44px;
   padding: 4px 4px 4px 14px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(184, 208, 222, 0.22);
+  background: rgba(53, 75, 96, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -136,14 +162,14 @@
 }
 
 .flight-pill:focus-within {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(184, 208, 222, 0.45);
 }
 
 .flight-pill.sent {
   width: 48%;
   padding: 4px 4px 4px 10px;
-  background: rgba(167, 139, 250, 0.16);
-  border-color: rgba(167, 139, 250, 0.45);
+  background: rgba(115, 148, 172, 0.28);
+  border-color: rgba(184, 208, 222, 0.5);
 }
 
 .flight-input-wrap {
@@ -193,7 +219,7 @@
   top: 50%;
   width: 15px;
   height: 15px;
-  color: var(--accent);
+  color: var(--accent-ice);
   opacity: 0;
   transform: translate(0, -50%) scale(0.7);
   pointer-events: none;
@@ -225,7 +251,7 @@
   border-radius: 9999px;
   border: 0;
   padding: 0;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(184, 208, 222, 0.16);
   color: var(--text-primary);
   cursor: pointer;
   display: inline-flex;
@@ -238,7 +264,7 @@
 }
 
 .flight-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(184, 208, 222, 0.28);
 }
 
 .flight-btn:active {
@@ -246,8 +272,8 @@
 }
 
 .flight-pill.sent .flight-btn {
-  background: var(--accent);
-  color: #09090b;
+  background: var(--accent-ice);
+  color: #101820;
   transform: scale(1.06);
 }
 

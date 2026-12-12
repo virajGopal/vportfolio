@@ -11,6 +11,7 @@ interface NavbarProps {
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
     left: 0,
     width: 0,
@@ -47,6 +48,8 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -74,12 +77,18 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
       <nav
         aria-label="Primary navigation"
-        className={`pointer-events-auto mx-auto max-w-5xl rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 ease-[var(--ease-out)] ${
+        className={`pointer-events-auto relative overflow-hidden mx-auto max-w-5xl rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 ease-[var(--ease-out)] ${
           scrolled
-            ? "bg-[#09090B]/80 border-white/[0.1] backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-            : "bg-[#09090B]/50 border-white/[0.06] backdrop-blur-md"
+            ? "bg-[#101820]/75 border-[#B8D0DE]/22 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(240,245,247,0.08)]"
+            : "bg-[#354B60]/25 border-[#B8D0DE]/16 backdrop-blur-md shadow-[inset_0_1px_0_rgba(240,245,247,0.06)]"
         }`}
       >
+        {/* Subtle Ice-Blue Scroll Progress Hairline */}
+        <div
+          aria-hidden="true"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-gradient-to-r from-[#354B60] via-[#7394AC] to-[#B8D0DE] opacity-85 transition-transform duration-150 ease-out"
+        />
         <div className="flex items-center justify-between px-4 sm:px-5 h-14">
           <a
             href="#home"
@@ -91,7 +100,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             aria-label="Viraj Gopal — Back to top"
           >
             <Monogram className="w-8 h-8 transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-105" />
-            <span className="font-display text-sm font-medium tracking-tight text-[#F5F5F5] hidden sm:inline">
+            <span className="font-display text-sm font-medium tracking-tight text-[#F0F5F7] hidden sm:inline">
               Viraj Gopal
             </span>
           </a>
@@ -106,7 +115,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 width: `${indicator.width}px`,
                 opacity: indicator.ready ? 1 : 0,
               }}
-              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-lg bg-white/[0.08] border border-[#A78BFA]/30 shadow-[0_0_20px_rgba(167,139,250,0.18)] transition-[transform,width,opacity] duration-[450ms] ease-[var(--ease-out)]"
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-lg bg-[#354B60]/55 border border-[#B8D0DE]/30 shadow-[inset_0_1px_0_rgba(240,245,247,0.1)] transition-[transform,width,opacity] duration-[450ms] ease-[var(--ease-out)]"
             />
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -121,15 +130,15 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                       e.preventDefault();
                       handleLinkClick(link.id);
                     }}
-                    className={`relative z-10 px-3.5 py-1.5 text-[13px] font-medium rounded-lg inline-flex items-center transition-[color,transform,text-shadow] duration-300 ease-[var(--ease-out)] hover:scale-[1.03] active:scale-[0.97] ${
+                    className={`relative z-10 px-3.5 py-1.5 text-[13px] font-medium rounded-lg inline-flex items-center transition-[color,transform] duration-300 ease-[var(--ease-out)] hover:scale-[1.03] active:scale-[0.97] ${
                       isActive
-                        ? "text-white drop-shadow-[0_0_10px_rgba(167,139,250,0.45)]"
-                        : "text-[#92929A] hover:text-[#F5F5F5]"
+                        ? "text-[#F0F5F7]"
+                        : "text-[#B8D0DE]/70 hover:text-[#F0F5F7]"
                     }`}
                   >
                     <span className="relative z-10 flex items-center gap-1.5">
                       <span
-                        className={`w-1.5 h-1.5 rounded-full bg-[#A78BFA] transition-[opacity,transform] duration-300 ease-[var(--ease-out)] ${
+                        className={`w-1.5 h-1.5 rounded-full bg-[#B8D0DE] transition-[opacity,transform] duration-300 ease-[var(--ease-out)] ${
                           isActive ? "opacity-100 scale-100" : "opacity-0 scale-0 w-0"
                         }`}
                       />
@@ -148,7 +157,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 e.preventDefault();
                 handleLinkClick("contact");
               }}
-              className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg text-[13px] font-medium bg-[#F5F5F5] text-[#09090B] hover:bg-white tactile-btn"
+              className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg text-[13px] font-medium bg-[#F0F5F7] text-[#101820] hover:bg-white tactile-btn"
             >
               Let&apos;s Connect
             </a>
@@ -159,7 +168,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-menu"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/[0.08] bg-white/[0.03] text-[#F5F5F5] hover:bg-white/[0.08] tactile-btn"
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#B8D0DE]/20 bg-[#354B60]/30 text-[#F0F5F7] hover:bg-[#354B60]/50 tactile-btn"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -173,7 +182,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="px-4 pb-4 pt-2 border-t border-white/[0.06] flex flex-col gap-1">
+          <div className="px-4 pb-4 pt-2 border-t border-[#B8D0DE]/12 flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -186,13 +195,13 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   }}
                   className={`px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between tactile-btn ${
                     isActive
-                      ? "bg-white/[0.07] text-[#F5F5F5]"
-                      : "text-[#92929A] hover:text-[#F5F5F5] hover:bg-white/[0.03]"
+                      ? "bg-[#354B60]/45 text-[#F0F5F7] border border-[#B8D0DE]/20"
+                      : "text-[#B8D0DE]/75 hover:text-[#F0F5F7] hover:bg-[#354B60]/20"
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B8D0DE]" />
                   )}
                 </a>
               );

@@ -31,19 +31,19 @@ export function HeroScene() {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(0, 0, 6.2);
 
-    // Lighting — cool silver key + violet rim + subtle warm fill
-    const ambient = new THREE.AmbientLight(0xffffff, 0.35);
+    // Lighting — soft ice-blue key + steel-blue rim + slate fill
+    const ambient = new THREE.AmbientLight(0xf0f5f7, 0.42);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xf5f5f5, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xf0f5f7, 2.2);
     keyLight.position.set(4, 5, 4);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0xa78bfa, 4.5, 16);
+    const rimLight = new THREE.PointLight(0xb8d0de, 4.5, 16);
     rimLight.position.set(-3.5, -2, 3);
     scene.add(rimLight);
 
-    const topAccentLight = new THREE.PointLight(0x8b5cf6, 3.0, 14);
+    const topAccentLight = new THREE.PointLight(0x7394ac, 3.4, 14);
     topAccentLight.position.set(2.5, 3.5, -2);
     scene.add(topAccentLight);
 
@@ -54,9 +54,9 @@ export function HeroScene() {
     // 1. Inner metallic faceted core
     const coreGeo = new THREE.IcosahedronGeometry(1.12, 1);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x16161d,
-      metalness: 0.88,
-      roughness: 0.22,
+      color: 0x1b2a38,
+      metalness: 0.85,
+      roughness: 0.24,
       flatShading: true,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
@@ -66,9 +66,9 @@ export function HeroScene() {
     const shellGeo = new THREE.IcosahedronGeometry(1.42, 1);
     const shellEdges = new THREE.EdgesGeometry(shellGeo);
     const shellMat = new THREE.LineBasicMaterial({
-      color: 0xa78bfa,
+      color: 0xb8d0de,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.38,
     });
     const shellWire = new THREE.LineSegments(shellEdges, shellMat);
     sculpture.add(shellWire);
@@ -76,7 +76,7 @@ export function HeroScene() {
     // 3. Precision orbital rings
     const ringGeo1 = new THREE.TorusGeometry(1.95, 0.008, 12, 120);
     const ringMat1 = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
+      color: 0xf0f5f7,
       transparent: true,
       opacity: 0.22,
     });
@@ -87,9 +87,9 @@ export function HeroScene() {
 
     const ringGeo2 = new THREE.TorusGeometry(2.32, 0.006, 12, 120);
     const ringMat2 = new THREE.MeshBasicMaterial({
-      color: 0xa78bfa,
+      color: 0x7394ac,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.34,
     });
     const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
     ring2.rotation.x = -Math.PI * 0.28;
@@ -98,7 +98,7 @@ export function HeroScene() {
 
     // 4. Orbital node markers on ring1
     const nodeGeo = new THREE.SphereGeometry(0.045, 16, 16);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xa78bfa });
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xb8d0de });
     const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
     nodeMesh.position.set(1.95, 0, 0);
     ring1.add(nodeMesh);
@@ -120,10 +120,10 @@ export function HeroScene() {
       new THREE.BufferAttribute(particlePositions, 3)
     );
     const particleMat = new THREE.PointsMaterial({
-      color: 0xc4b5fd,
+      color: 0xb8d0de,
       size: 0.024,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.48,
     });
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
@@ -221,12 +221,12 @@ export function HeroScene() {
       className="relative w-full h-[360px] sm:h-[440px] lg:h-[540px] select-none"
       aria-hidden="true"
     >
-      {/* Subtle radial glow behind the 3D sculpture */}
+      {/* Subtle radial ice-blue glow behind the 3D sculpture */}
       <div
-        className="pointer-events-none absolute inset-0 rounded-full opacity-40 blur-3xl"
+        className="pointer-events-none absolute inset-0 rounded-full opacity-35 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.22), transparent 65%)",
+            "radial-gradient(circle at 50% 50%, rgba(115, 148, 172, 0.28), transparent 65%)",
         }}
       />
     </div>
