@@ -2,7 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Compass, Database, GraduationCap, Layers } from "lucide-react";
+import { Compass, GraduationCap } from "lucide-react";
 import { PERSONAL_INFO } from "../data/portfolio";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -15,15 +15,15 @@ export function About() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".about-reveal", {
-          y: 28,
+          y: 22,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.1,
+          duration: 0.65,
+          stagger: 0.08,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 78%",
+            start: "top 80%",
             once: true,
           },
         });
@@ -36,21 +36,28 @@ export function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-[#B8D0DE]/12"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.07] overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl">
-        {/* Section Header */}
+      {/* Subtle dashed circle behind editorial heading */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-16 left-8 w-72 h-72 rounded-full border border-dashed border-white/[0.07]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        {/* Section Header with Weight Contrast */}
         <div className="about-reveal mb-14 sm:mb-18">
-          <p className="font-mono text-xs tracking-[0.18em] text-[#7394AC] mb-3">
+          <p className="font-mono text-xs tracking-[0.18em] text-[#60A5FA] mb-3">
             01 · INTRODUCTION
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#F0F5F7]">
-            A little about me.
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-[#F4F7FB]">
+            <span className="font-light text-[#93C5FD]/85">A little </span>
+            <span className="font-medium">about me.</span>
           </h2>
         </div>
 
-        {/* Editorial Open Asymmetric Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Asymmetric Editorial Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Narrative */}
           <div className="lg:col-span-7 space-y-6">
             {PERSONAL_INFO.introParagraphs.map((paragraph, idx) => (
@@ -58,103 +65,89 @@ export function About() {
                 key={idx}
                 className={`about-reveal leading-relaxed ${
                   idx === 0
-                    ? "text-xl sm:text-2xl text-[#F0F5F7] font-normal tracking-[-0.015em]"
-                    : "text-base sm:text-lg text-[#F0F5F7]/70"
+                    ? "text-xl sm:text-2xl text-[#F4F7FB] font-normal tracking-[-0.015em]"
+                    : "text-base sm:text-lg text-[#8A9BB0]"
                 }`}
               >
                 {paragraph}
               </p>
             ))}
 
-            {/* Quick Identity Strip */}
-            <div className="about-reveal pt-6 mt-8 border-t border-[#B8D0DE]/15 grid grid-cols-2 sm:grid-cols-3 gap-6">
+            {/* Clean Metadata Strip */}
+            <div className="about-reveal pt-6 mt-8 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-3 gap-6">
               <div>
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#7394AC] mb-1">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#60A5FA] mb-1">
                   Location
                 </span>
-                <span className="text-sm text-[#F0F5F7] font-medium">
+                <span className="text-sm text-[#F4F7FB] font-medium">
                   {PERSONAL_INFO.location}
                 </span>
               </div>
               <div>
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#7394AC] mb-1">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#60A5FA] mb-1">
                   Stage
                 </span>
-                <span className="text-sm text-[#F0F5F7] font-medium">
+                <span className="text-sm text-[#F4F7FB] font-medium">
                   {PERSONAL_INFO.experience} · Aspiring Developer
                 </span>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#7394AC] mb-1">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#60A5FA] mb-1">
                   Primary Focus
                 </span>
-                <span className="text-sm text-[#F0F5F7] font-medium">
+                <span className="text-sm text-[#F4F7FB] font-medium">
                   Web &amp; Software Development
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Right: Open Editorial Rows with Subtle Dividers + One Selective Glass Callout */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="about-reveal pb-6 border-b border-[#B8D0DE]/12">
-              <div className="flex items-center justify-between gap-3 mb-2.5">
-                <div className="flex items-center gap-3">
-                  <GraduationCap className="w-4 h-4 text-[#B8D0DE]" />
-                  <h3 className="font-display text-base font-medium text-[#F0F5F7]">
-                    Education Foundation
-                  </h3>
-                </div>
-                <span className="font-mono text-[11px] text-[#7394AC]">01</span>
-              </div>
-              <p className="text-sm text-[#F0F5F7]/70 leading-relaxed pl-7">
-                Pursuing a Diploma in Computer Engineering at{" "}
-                <span className="text-[#F0F5F7]">
-                  Sahyadri Polytechnic Sawarde
-                </span>
-                , building core fundamentals in programming, systems, and
-                databases.
-              </p>
-            </div>
+          {/* Right: Selective Staggered Floating Glass Cards over Electric-Blue Spotlight */}
+          <div className="lg:col-span-5 relative py-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 spot-light-blue blur-2xl opacity-75"
+            />
 
-            <div className="about-reveal pb-6 border-b border-[#B8D0DE]/12">
-              <div className="flex items-center justify-between gap-3 mb-2.5">
-                <div className="flex items-center gap-3">
-                  <Layers className="w-4 h-4 text-[#B8D0DE]" />
-                  <h3 className="font-display text-base font-medium text-[#F0F5F7]">
-                    Development Interests
-                  </h3>
+            <div className="relative z-10 space-y-5">
+              <div className="about-reveal float-card float-card-interactive p-6 rounded-2xl sm:mr-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="w-9 h-9 rounded-xl bg-[#3B82F6]/20 border border-[#93C5FD]/25 flex items-center justify-center text-[#93C5FD]">
+                    <GraduationCap className="w-4 h-4" />
+                  </span>
+                  <span className="font-mono text-[11px] text-[#60A5FA]">
+                    01 · ACADEMIC
+                  </span>
                 </div>
-                <span className="font-mono text-[11px] text-[#7394AC]">02</span>
+                <h3 className="font-display text-lg font-medium text-[#F4F7FB] mb-1.5">
+                  Computer Engineering
+                </h3>
+                <p className="text-sm text-[#8A9BB0] leading-relaxed">
+                  Diploma in Computer Engineering at{" "}
+                  <span className="text-[#F4F7FB]">
+                    Sahyadri Polytechnic Sawarde
+                  </span>
+                  , building core systems and database fundamentals.
+                </p>
               </div>
-              <p className="text-sm text-[#F0F5F7]/70 leading-relaxed pl-7">
-                Focused on full-stack web development, structured database
-                management, and practical cross-platform application workflows.
-              </p>
-            </div>
 
-            <div className="about-reveal pb-6 border-b border-[#B8D0DE]/12">
-              <div className="flex items-center justify-between gap-3 mb-2.5">
-                <div className="flex items-center gap-3">
-                  <Compass className="w-4 h-4 text-[#B8D0DE]" />
-                  <h3 className="font-display text-base font-medium text-[#F0F5F7]">
-                    Current Learning Journey
-                  </h3>
+              <div className="about-reveal float-card float-card-interactive p-6 rounded-2xl sm:ml-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="w-9 h-9 rounded-xl bg-[#3B82F6]/20 border border-[#93C5FD]/25 flex items-center justify-center text-[#93C5FD]">
+                    <Compass className="w-4 h-4" />
+                  </span>
+                  <span className="font-mono text-[11px] text-[#60A5FA]">
+                    02 · FOCUS
+                  </span>
                 </div>
-                <span className="font-mono text-[11px] text-[#7394AC]">03</span>
+                <h3 className="font-display text-lg font-medium text-[#F4F7FB] mb-1.5">
+                  Full-Stack &amp; Databases
+                </h3>
+                <p className="text-sm text-[#8A9BB0] leading-relaxed">
+                  Exploring React, Next.js, Node.js, MySQL, and containerized
+                  workflows to turn ideas into practical software.
+                </p>
               </div>
-              <p className="text-sm text-[#F0F5F7]/70 leading-relaxed pl-7">
-                Experimenting with modern React and Next.js interfaces, Dockerized
-                backend services, and AI-assisted application concepts.
-              </p>
-            </div>
-
-            <div className="about-reveal glass-panel px-5 py-4 rounded-xl flex items-center gap-3 text-xs font-mono text-[#B8D0DE]">
-              <Database className="w-4 h-4 text-[#B8D0DE] shrink-0" />
-              <span>
-                Bridging clean frontend craft with reliable backend &amp; data
-                architecture.
-              </span>
             </div>
           </div>
         </div>

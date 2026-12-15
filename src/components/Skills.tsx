@@ -2,26 +2,9 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import {
-  Cloud,
-  Code2,
-  Database,
-  Layout,
-  Server,
-  Wrench,
-} from "lucide-react";
 import { SKILL_CATEGORIES } from "../data/portfolio";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const CATEGORY_ICONS: Record<string, typeof Code2> = {
-  programming: Code2,
-  frontend: Layout,
-  backend: Server,
-  database: Database,
-  tools: Wrench,
-  deployment: Cloud,
-};
 
 export function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -42,15 +25,15 @@ export function Skills() {
             once: true,
           },
         });
-        gsap.from(".skill-card", {
-          y: 20,
+        gsap.from(".skill-track", {
+          y: 18,
           opacity: 0,
           duration: 0.55,
-          stagger: 0.06,
+          stagger: 0.07,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
-            trigger: ".skills-grid",
+            trigger: ".skills-tracks",
             start: "top 82%",
             once: true,
           },
@@ -64,64 +47,77 @@ export function Skills() {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-[#B8D0DE]/12"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.07] overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="skills-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      {/* Interlocking dashed orbital circles inspired by reference Panel 1 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-60"
+      >
+        <div className="relative w-full max-w-5xl h-[420px] flex items-center justify-center">
+          <div className="w-[340px] h-[340px] rounded-full border border-dashed border-white/[0.08] -mr-16" />
+          <div className="w-[340px] h-[340px] rounded-full border border-dashed border-white/[0.08] hidden sm:block -mr-16" />
+          <div className="w-[340px] h-[340px] rounded-full border border-dashed border-white/[0.08] hidden lg:block" />
+        </div>
+      </div>
+
+      {/* Focused bottom-center electric-blue glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[720px] h-[280px] spot-light-blue blur-3xl opacity-65"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="skills-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <p className="font-mono text-xs tracking-[0.18em] text-[#7394AC] mb-3">
+            <p className="font-mono text-xs tracking-[0.18em] text-[#60A5FA] mb-3">
               02 · TECHNICAL STACK
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#F0F5F7]">
-              Technologies explored.
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-[#F4F7FB]">
+              <span className="font-light text-[#93C5FD]/85">Technologies </span>
+              <span className="font-medium">explored.</span>
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#F0F5F7]/70 max-w-md">
+          <p className="text-sm sm:text-base text-[#8A9BB0] max-w-md">
             Languages, frameworks, databases, and developer tools I have worked
             with and continue exploring across projects.
           </p>
         </div>
 
-        <div className="skills-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SKILL_CATEGORIES.map((category) => {
-            const Icon = CATEGORY_ICONS[category.id] || Code2;
-            return (
-              <div
-                key={category.id}
-                className="skill-card glass-panel glass-panel-interactive group p-6 rounded-2xl flex flex-col justify-between"
-              >
-                <div className="flex items-start justify-between mb-5 pb-4 border-b border-[#B8D0DE]/12">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl border border-[#B8D0DE]/20 bg-[#354B60]/40 flex items-center justify-center text-[#B8D0DE] group-hover:bg-[#7394AC]/30 group-hover:border-[#B8D0DE]/40 transition-colors duration-200">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-lg font-medium text-[#F0F5F7]">
-                        {category.title}
-                      </h3>
-                      <p className="text-xs font-mono text-[#B8D0DE]/65">
-                        {category.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-[#101820]/45 border border-[#B8D0DE]/15 text-[#B8D0DE]/80">
-                    {String(category.items.length).padStart(2, "0")}
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {category.items.map((tech) => (
-                    <span
-                      key={tech}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-[#F0F5F7] bg-[#101820]/45 border border-[#B8D0DE]/16 hover:border-[#B8D0DE]/40 hover:bg-[#354B60]/45 transition-[border-color,background-color] duration-150"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+        {/* Clean Architectural Tracks with Floating Pill Capsules */}
+        <div className="skills-tracks divide-y divide-white/[0.07]">
+          {SKILL_CATEGORIES.map((category, idx) => (
+            <div
+              key={category.id}
+              className="skill-track py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center"
+            >
+              <div className="lg:col-span-4 flex items-baseline gap-3">
+                <span className="font-mono text-xs text-[#60A5FA]">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="font-display text-lg sm:text-xl font-medium text-[#F4F7FB]">
+                    {category.title}
+                  </h3>
+                  <p className="text-xs font-mono text-[#8A9BB0]">
+                    {category.subtitle}
+                  </p>
                 </div>
               </div>
-            );
-          })}
+
+              <div className="lg:col-span-8 flex flex-wrap gap-2.5">
+                {category.items.map((tech) => (
+                  <span
+                    key={tech}
+                    className="float-pill inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#F4F7FB] hover:border-[#93C5FD]/45 transition-[border-color,transform] duration-200 hover:-translate-y-0.5"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#93C5FD] shadow-[0_0_8px_rgba(147,197,253,0.7)]" />
+                    <span>{tech}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

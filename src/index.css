@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #101820;
-  --bg-secondary: #354B60;
-  --accent: #7394AC;
-  --accent-ice: #B8D0DE;
-  --text-primary: #F0F5F7;
-  --text-secondary: rgba(240, 245, 247, 0.72);
-  --text-muted: rgba(184, 208, 222, 0.56);
-  --border-glass: rgba(184, 208, 222, 0.18);
-  --border-subtle: rgba(184, 208, 222, 0.11);
+  --bg: #05070B;
+  --bg-elevated: #0A0E16;
+  --bg-glass: rgba(11, 15, 24, 0.72);
+  --accent-blue: #3B82F6;
+  --accent-ice: #93C5FD;
+  --text-primary: #F4F7FB;
+  --text-secondary: #8A9BB0;
+  --text-muted: #5A6B80;
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-blue: rgba(147, 197, 253, 0.22);
 
   /* Smooth UI easing curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -36,21 +37,18 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: "Helvetica Neue", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 500;
   }
 
   code, pre, .font-mono {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   }
 
-  /* Accessible keyboard focus ring */
   :focus-visible {
     outline: 2px solid var(--accent-ice);
     outline-offset: 3px;
     border-radius: 4px;
   }
 
-  /* Custom subtle scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
@@ -58,62 +56,98 @@
     background: var(--bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(184, 208, 222, 0.18);
+    background: rgba(147, 197, 253, 0.16);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(184, 208, 222, 0.32);
+    background: rgba(147, 197, 253, 0.3);
   }
 }
 
-/* Layered dark-blue atmospheric lighting inspired by the reference */
-.bg-blue-atmosphere {
-  background-color: #101820;
-  background-image:
-    radial-gradient(62% 52% at 14% 24%, rgba(184, 208, 222, 0.22) 0%, rgba(115, 148, 172, 0.14) 36%, transparent 72%),
-    radial-gradient(58% 48% at 22% 78%, rgba(115, 148, 172, 0.18) 0%, rgba(53, 75, 96, 0.16) 44%, transparent 76%),
-    radial-gradient(50% 45% at 86% 18%, rgba(53, 75, 96, 0.34) 0%, transparent 70%),
-    linear-gradient(155deg, #16222E 0%, #101820 52%, #0C131A 100%);
+/* Subtle cinematic film grain */
+.bg-cinema-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 22px 22px;
 }
 
-/* Premium frosted dark-blue glass surface */
-.glass-panel {
-  background: rgba(53, 75, 96, 0.24);
-  backdrop-filter: blur(18px) saturate(125%);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  border: 1px solid rgba(184, 208, 222, 0.18);
+/* Focused electric-blue radial light pool (not full-screen) */
+.spot-light-blue {
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 55%,
+    rgba(37, 99, 235, 0.28) 0%,
+    rgba(29, 78, 216, 0.12) 42%,
+    transparent 74%
+  );
+}
+
+/* Dark translucent floating card inspired by reference */
+.float-card {
+  background: linear-gradient(160deg, rgba(16, 22, 34, 0.82) 0%, rgba(8, 11, 18, 0.88) 100%);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(240, 245, 247, 0.08),
-    0 12px 35px rgba(0, 0, 0, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
-.glass-panel-interactive {
+.float-card-interactive {
   transition:
     transform 240ms var(--ease-out),
     border-color 240ms var(--ease-out),
-    background-color 240ms var(--ease-out),
     box-shadow 240ms var(--ease-out);
 }
 
-.glass-panel-interactive:hover {
-  transform: translateY(-2px);
-  background: rgba(53, 75, 96, 0.34);
-  border-color: rgba(184, 208, 222, 0.3);
+.float-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(147, 197, 253, 0.32);
   box-shadow:
-    inset 0 1px 0 rgba(240, 245, 247, 0.14),
-    0 18px 44px rgba(0, 0, 0, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 28px 64px rgba(37, 99, 235, 0.16);
+}
+
+/* Floating pill capsule inspired by reference roadmap/solution pills */
+.float-pill {
+  background: linear-gradient(90deg, rgba(22, 32, 50, 0.82) 0%, rgba(12, 18, 28, 0.86) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 /* Tactile press feedback */
 .tactile-btn {
   transition:
-    transform 150ms var(--ease-out),
-    background-color 180ms var(--ease-out),
-    border-color 180ms var(--ease-out),
-    color 180ms var(--ease-out),
-    opacity 180ms var(--ease-out);
+    transform 160ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
 }
 .tactile-btn:active {
+  transform: scale(0.97);
+}
+
+/* Primary button micro-elevation & arrow glide */
+.btn-primary-glide {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 10px 28px rgba(37, 99, 235, 0.22);
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+.btn-primary-glide:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 16px 36px rgba(59, 130, 246, 0.34);
+}
+.btn-primary-glide:active {
   transform: scale(0.97);
 }
 
@@ -129,7 +163,7 @@
   }
 }
 
-/* Contact Flight Pill (Blue Glassmorphism) */
+/* Contact Flight Pill (Dark Midnight Glass) */
 .flight-slot {
   width: 240px;
   max-width: 100%;
@@ -145,8 +179,8 @@
   height: 44px;
   padding: 4px 4px 4px 14px;
   border-radius: 9999px;
-  border: 1px solid rgba(184, 208, 222, 0.22);
-  background: rgba(53, 75, 96, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 20, 32, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: flex;
@@ -162,14 +196,14 @@
 }
 
 .flight-pill:focus-within {
-  border-color: rgba(184, 208, 222, 0.45);
+  border-color: rgba(147, 197, 253, 0.45);
 }
 
 .flight-pill.sent {
   width: 48%;
   padding: 4px 4px 4px 10px;
-  background: rgba(115, 148, 172, 0.28);
-  border-color: rgba(184, 208, 222, 0.5);
+  background: rgba(37, 99, 235, 0.24);
+  border-color: rgba(147, 197, 253, 0.55);
 }
 
 .flight-input-wrap {
@@ -251,7 +285,7 @@
   border-radius: 9999px;
   border: 0;
   padding: 0;
-  background: rgba(184, 208, 222, 0.16);
+  background: rgba(147, 197, 253, 0.16);
   color: var(--text-primary);
   cursor: pointer;
   display: inline-flex;
@@ -264,7 +298,7 @@
 }
 
 .flight-btn:hover {
-  background: rgba(184, 208, 222, 0.28);
+  background: rgba(147, 197, 253, 0.28);
 }
 
 .flight-btn:active {
@@ -273,7 +307,7 @@
 
 .flight-pill.sent .flight-btn {
   background: var(--accent-ice);
-  color: #101820;
+  color: #05070B;
   transform: scale(1.06);
 }
 

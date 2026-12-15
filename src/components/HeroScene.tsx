@@ -34,19 +34,19 @@ export function HeroScene() {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(0, 0, 6.2);
 
-    // Lighting — soft ice-blue key + steel-blue rim + slate fill
-    const ambient = new THREE.AmbientLight(0xf0f5f7, 0.42);
+    // Lighting — crisp white key + electric-blue rim + deep cobalt fill
+    const ambient = new THREE.AmbientLight(0xf4f7fb, 0.35);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xf0f5f7, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xf4f7fb, 2.3);
     keyLight.position.set(4, 5, 4);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0xb8d0de, 4.5, 16);
+    const rimLight = new THREE.PointLight(0x60a5fa, 5.2, 16);
     rimLight.position.set(-3.5, -2, 3);
     scene.add(rimLight);
 
-    const topAccentLight = new THREE.PointLight(0x7394ac, 3.4, 14);
+    const topAccentLight = new THREE.PointLight(0x3b82f6, 3.8, 14);
     topAccentLight.position.set(2.5, 3.5, -2);
     scene.add(topAccentLight);
 
@@ -57,9 +57,9 @@ export function HeroScene() {
     // 1. Inner metallic faceted core
     const coreGeo = new THREE.IcosahedronGeometry(1.12, 1);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x1b2a38,
-      metalness: 0.85,
-      roughness: 0.24,
+      color: 0x0c1322,
+      metalness: 0.88,
+      roughness: 0.2,
       flatShading: true,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
@@ -69,9 +69,9 @@ export function HeroScene() {
     const shellGeo = new THREE.IcosahedronGeometry(1.42, 1);
     const shellEdges = new THREE.EdgesGeometry(shellGeo);
     const shellMat = new THREE.LineBasicMaterial({
-      color: 0xb8d0de,
+      color: 0x93c5fd,
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.36,
     });
     const shellWire = new THREE.LineSegments(shellEdges, shellMat);
     sculpture.add(shellWire);
@@ -79,7 +79,7 @@ export function HeroScene() {
     // 3. Precision orbital rings
     const ringGeo1 = new THREE.TorusGeometry(1.95, 0.008, 12, 120);
     const ringMat1 = new THREE.MeshBasicMaterial({
-      color: 0xf0f5f7,
+      color: 0xf4f7fb,
       transparent: true,
       opacity: 0.22,
     });
@@ -90,9 +90,9 @@ export function HeroScene() {
 
     const ringGeo2 = new THREE.TorusGeometry(2.32, 0.006, 12, 120);
     const ringMat2 = new THREE.MeshBasicMaterial({
-      color: 0x7394ac,
+      color: 0x3b82f6,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.38,
     });
     const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
     ring2.rotation.x = -Math.PI * 0.28;
@@ -101,7 +101,7 @@ export function HeroScene() {
 
     // 4. Orbital node markers on ring1
     const nodeGeo = new THREE.SphereGeometry(0.045, 16, 16);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xb8d0de });
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0x93c5fd });
     const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
     nodeMesh.position.set(1.95, 0, 0);
     ring1.add(nodeMesh);
@@ -268,12 +268,12 @@ export function HeroScene() {
       className="relative w-full h-[360px] sm:h-[440px] lg:h-[540px] select-none touch-pan-y cursor-grab active:cursor-grabbing"
       aria-hidden="true"
     >
-      {/* Subtle radial ice-blue glow behind the 3D sculpture */}
+      {/* Focused electric-blue radial light pool behind the 3D sculpture */}
       <div
-        className="pointer-events-none absolute inset-0 rounded-full opacity-35 blur-3xl"
+        className="pointer-events-none absolute inset-0 rounded-full opacity-60 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(115, 148, 172, 0.28), transparent 65%)",
+            "radial-gradient(circle at 50% 60%, rgba(37, 99, 235, 0.34), rgba(59, 130, 246, 0.1) 45%, transparent 70%)",
         }}
       />
     </div>

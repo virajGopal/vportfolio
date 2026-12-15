@@ -14,27 +14,28 @@ export function Education() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".timeline-line-fill", {
-          scaleY: 0,
-          transformOrigin: "top center",
-          duration: 0.9,
-          ease: "power2.out",
+        gsap.from(".edu-header", {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
-            trigger: ".education-timeline",
-            start: "top 80%",
+            trigger: sectionRef.current,
+            start: "top 82%",
             once: true,
           },
         });
 
-        gsap.from(".edu-item", {
-          x: -20,
+        gsap.from(".edu-node", {
+          y: 22,
           opacity: 0,
-          duration: 0.7,
-          stagger: 0.16,
+          duration: 0.65,
+          stagger: 0.14,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
-            trigger: ".education-timeline",
+            trigger: ".edu-orbit-grid",
             start: "top 80%",
             once: true,
           },
@@ -48,79 +49,74 @@ export function Education() {
     <section
       id="education"
       ref={sectionRef}
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-[#B8D0DE]/12"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.07] overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Header */}
-          <div className="lg:col-span-5">
-            <p className="font-mono text-xs tracking-[0.18em] text-[#7394AC] mb-3">
-              04 · ACADEMIC FOUNDATION
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#F0F5F7] mb-4">
-              Education.
-            </h2>
-            <p className="text-base text-[#F0F5F7]/70 leading-relaxed max-w-md">
-              Academic milestones shaping my foundation in computer
-              engineering, logical problem-solving, and software development.
-            </p>
-          </div>
+      {/* Bottom ambient electric-blue stage light */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[680px] h-[260px] spot-light-blue blur-3xl opacity-70"
+      />
 
-          {/* Right Open Editorial Timeline */}
-          <div className="education-timeline lg:col-span-7 relative pl-8 sm:pl-10">
-            {/* Base track */}
+      <div className="relative z-10 mx-auto max-w-6xl">
+        {/* Centered Editorial Header matching Panel 1 */}
+        <div className="edu-header text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+          <p className="font-mono text-xs tracking-[0.18em] text-[#60A5FA] mb-3">
+            04 · ACADEMIC FOUNDATION
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-[#F4F7FB] mb-4">
+            <span className="font-light text-[#93C5FD]/85">Education </span>
+            <span className="font-medium">Roadmap.</span>
+          </h2>
+          <p className="text-sm sm:text-base text-[#8A9BB0] leading-relaxed">
+            Academic milestones shaping my foundation in computer engineering,
+            logical problem-solving, and software development.
+          </p>
+        </div>
+
+        {/* Orbital Dashed Circles + Floating Milestone Pills */}
+        <div className="edu-orbit-grid relative grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center">
+          {EDUCATION_TIMELINE.map((item, idx) => (
             <div
-              aria-hidden="true"
-              className="absolute left-2.5 top-2 bottom-2 w-px bg-[#B8D0DE]/15"
-            />
-            {/* Animated fill */}
-            <div
-              aria-hidden="true"
-              className="timeline-line-fill absolute left-2.5 top-2 bottom-2 w-px bg-gradient-to-b from-[#B8D0DE] via-[#7394AC]/60 to-transparent"
-            />
+              key={item.id}
+              className="edu-node relative flex flex-col items-center text-center py-10 px-6"
+            >
+              {/* Dashed Orbital Ring */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 m-auto w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] rounded-full border border-dashed border-white/[0.1]"
+              />
 
-            <div className="space-y-10">
-              {EDUCATION_TIMELINE.map((item, idx) => (
-                <div
-                  key={item.id}
-                  className="edu-item relative pb-8 border-b border-[#B8D0DE]/12 last:border-b-0 last:pb-0"
-                >
-                  {/* Timeline node */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -left-[2.15rem] sm:-left-[2.65rem] top-1.5 w-3 h-3 rounded-full border-2 border-[#101820] ${
-                      idx === 0
-                        ? "bg-[#B8D0DE]"
-                        : "bg-[#7394AC]/60"
-                    }`}
-                  />
+              <div className="relative z-10 flex flex-col items-center max-w-sm">
+                <span className="font-mono text-[11px] tracking-[0.16em] text-[#8A9BB0] mb-4">
+                  {idx === 0 ? "STAGE 01 · DIPLOMA" : "STAGE 02 · SCHOOLING"}
+                </span>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#7394AC]">
-                      <GraduationCap className="w-3.5 h-3.5" />
-                      {idx === 0 ? "Technical Diploma" : "Foundational Schooling"}
-                    </span>
-                    {item.location && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#B8D0DE]/65">
-                        <MapPin className="w-3 h-3" />
-                        {item.location}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="font-display text-xl sm:text-2xl font-medium text-[#F0F5F7]">
+                {/* Floating Milestone Pill */}
+                <div className="float-pill inline-flex items-center gap-2.5 px-4 py-2 rounded-full mb-5">
+                  <span className="w-2 h-2 rounded-full bg-[#F4F7FB] shadow-[0_0_10px_rgba(147,197,253,0.85)]" />
+                  <span className="text-xs font-medium text-[#F4F7FB]">
                     {item.qualification}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#B8D0DE] font-medium mt-1">
-                    {item.institution}
-                  </p>
-                  <p className="text-sm text-[#F0F5F7]/70 leading-relaxed mt-3">
-                    {item.focus}
-                  </p>
+                  </span>
                 </div>
-              ))}
+
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-[#F4F7FB] mb-2">
+                  {item.institution}
+                </h3>
+
+                {item.location && (
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#60A5FA] mb-3">
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    <MapPin className="w-3 h-3" />
+                    <span>{item.location}</span>
+                  </span>
+                )}
+
+                <p className="text-sm text-[#8A9BB0] leading-relaxed">
+                  {item.focus}
+                </p>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

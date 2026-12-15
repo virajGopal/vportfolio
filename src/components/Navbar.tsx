@@ -79,15 +79,15 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         aria-label="Primary navigation"
         className={`pointer-events-auto relative overflow-hidden mx-auto max-w-5xl rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 ease-[var(--ease-out)] ${
           scrolled
-            ? "bg-[#101820]/75 border-[#B8D0DE]/22 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(240,245,247,0.08)]"
-            : "bg-[#354B60]/25 border-[#B8D0DE]/16 backdrop-blur-md shadow-[inset_0_1px_0_rgba(240,245,247,0.06)]"
+            ? "bg-[#05070B]/88 border-white/[0.12] backdrop-blur-xl shadow-[0_18px_48px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)]"
+            : "bg-[#0A0E16]/70 border-white/[0.08] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
         }`}
       >
-        {/* Subtle Ice-Blue Scroll Progress Hairline */}
+        {/* Subtle Electric-Blue Scroll Progress Hairline */}
         <div
           aria-hidden="true"
           style={{ transform: `scaleX(${scrollProgress})` }}
-          className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-gradient-to-r from-[#354B60] via-[#7394AC] to-[#B8D0DE] opacity-85 transition-transform duration-150 ease-out"
+          className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-gradient-to-r from-[#1D4ED8] via-[#3B82F6] to-[#93C5FD] opacity-90 transition-transform duration-150 ease-out"
         />
         <div className="flex items-center justify-between px-4 sm:px-5 h-14">
           <a
@@ -115,7 +115,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 width: `${indicator.width}px`,
                 opacity: indicator.ready ? 1 : 0,
               }}
-              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-lg bg-[#354B60]/55 border border-[#B8D0DE]/30 shadow-[inset_0_1px_0_rgba(240,245,247,0.1)] transition-[transform,width,opacity] duration-[450ms] ease-[var(--ease-out)]"
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-lg bg-[#1E3A5F]/45 border border-[#93C5FD]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[transform,width,opacity] duration-[450ms] ease-[var(--ease-out)]"
             />
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
